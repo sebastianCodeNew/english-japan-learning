@@ -1,16 +1,34 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import { FlatCompat } from '@eslint/eslintrc'
+import prettier from 'eslint-config-prettier'
+import { dirname } from 'path'
+import { fileURLToPath } from 'url'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+// ⬅️ tambahkan ini
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 
 const compat = new FlatCompat({
   baseDirectory: __dirname,
-});
+})
 
+/**
+ * Penjelasan singkat:
+ * - compat.extends("next/core-web-vitals", "next/typescript") = bawa preset Next.js + TypeScript.
+ * - prettier = matikan rules ESLint yang bentrok dengan Prettier (biar formatting cuma diatur Prettier).
+ * - ignores = folder/file yang tidak perlu dilint.
+ */
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
-];
+  // 1) Abaikan direktori/berkas tertentu dari lint
+  {
+    ignores: ['**/node_modules/**', '.next/**', 'out/**', 'dist/**', 'build/**', 'coverage/**'],
+  },
 
-export default eslintConfig;
+  // 2) Preset Next.js + TypeScript
+  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+
+  // 3) Sinkron dengan Prettier (HARUS diletakkan PALING AKHIR)
+  prettier,
+]
+
+export default eslintConfig
